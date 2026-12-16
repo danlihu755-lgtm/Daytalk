@@ -1,0 +1,30 @@
+import {readFileSync,statSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const read=p=>readFileSync(p,'utf8');
+const {lessons,vocab,normalize,mergeChanges,details,matchReply}=Function(['lessons','lexicon','sync'].map(n=>read('src/'+n+'.js')).join('\n')+'\n'+read('src/conversation.js').split('function normalSpeech')[1]?.split('function reply(')[0]?.replace(/^/,'function normalSpeech')+'\nreturn {lessons,vocab,normalize,mergeChanges,details,matchReply}')();
+assert.equal(lessons.length,new Set(lessons.map(l=>l.title)).size);
+assert.ok(lessons.length>=30);
+for(const [i,l] of lessons.entries()){
+ assert(l.dur>=120&&l.dur<=300);
+ assert.equal(l.starts.length,l.lines.length);
+ assert.equal(l.lens.length,l.lines.length);
+ assert(l.quiz.length>=3&&l.quiz.every(q=>q.options[q.ans]&&l.lines[q.ref]));
+ assert.equal(l.role.length,3);assert.equal(l.cues.starts.length,9);
+ assert(l.key.every(j=>l.lines[j]));
+ for(const p of [l.art,'tracks/'+(i+1)+'.mp3','tracks/'+(i+1)+'r.mp3'])assert(statSync('dist/'+p).size>5000);
+}
+for(const k in vocab)assert(statSync('dist/sounds/'+vocab[k][2]+'.mp3').size>5000);
+const base=normalize(),mine=normalize(),other=normalize();
+mine.progress[0].answers=[2];mine.progress[0].started=true;mine.mistakes.push('0-0');
+mine.words=[{w:'saturday',j:0,i:6,mastered:false}];
+other.progress[3].pos=51.9;other.dates=['2026-12-16'];other.day=3;
+const merged=mergeChanges(base,mine,other);
+assert.equal(merged.day,3);assert.equal(merged.progress[3].pos,51.9);assert.deepEqual(merged.dates,other.dates);
+assert.equal(merged.words[0].w,'saturday');assert(details(merged,base).word_details.saturday);
+assert.equal(merged.progress[0].answers[0],2);
+assert.equal(mergeChanges(merged,other,merged).words.length,0);
+assert.equal(normalize({...mine,day:999,start:'<b>',words:[{w:'<script>'}]}).words.length,0);
+assert.equal(normalize({progress:Array(7).fill({pos:25,spoken:[]})}).progress.length,lessons.length);
+let matched=0;
+for(const l of lessons)for(const r of l.role)for(const i of [3,5])assert.equal(matchReply(r[i].split(',')[0],r),i===3?1:2),matched++;
+console.log({days:lessons.length,questions:lessons.reduce((n,l)=>n+l.quiz.length,0),lines:lessons.reduce((n,l)=>n+l.lines.length,0),words:Object.keys(vocab).length,branches:matched});

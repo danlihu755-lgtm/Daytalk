@@ -1,0 +1,46 @@
+[hidden]{display:none!important}
+#welcome{min-height:100svh;display:grid;place-items:center;padding:36px 22px;background:radial-gradient(ellipse 60% 94% at 15% 20%,#dbf6f2,transparent),radial-gradient(ellipse 50% 100% at 90% 80%,#e1edfc,transparent)}
+.gate{width:min(944px,100%);display:grid;grid-template-columns:1.08fr 1fr;box-shadow:0 25px 80px #25536611,0 1px 3px #145b7110;background:white;border-radius:34px;overflow:hidden;border:1px solid #ffffffcf}
+.cover{min-height:570px;position:relative;display:flex;align-items:flex-start;flex-direction:column;padding:42px 48px;background:radial-gradient(ellipse 85% 62% at 62% 73%,#ffffffbd,transparent),linear-gradient(137deg,#b9f2e3,#def8f6 50%,#c6def8)}
+.cover .logo{display:flex;align-items:center;gap:10px;font-size:1.55rem;letter-spacing:-.04em;line-height:1}
+.hook{margin-top:46px;position:relative;z-index:1}
+.hook h1{font-size:clamp(2rem,3.35vw,2.68rem);font-weight:680;line-height:1.29;letter-spacing:-.042em;margin:0;color:#142f38}
+.hook p{margin-top:14px;font-size:1rem;color:#46606d}
+.pair{position:absolute;bottom:0;left:5%;width:90%;height:51%;object-fit:contain;object-position:center bottom}
+.signin{padding:52px clamp(30px,4.75vw,62px);align-self:center}
+.switch{display:flex;align-items:center;background:#f0f4f6;padding:4px;border-radius:30px;margin-bottom:35px}
+.switch button{border-radius:24px;min-height:42px;flex:1;color:#5b6d79;font-size:1rem;font-weight:550}
+.switch button[aria-pressed=true]{background:white;color:#006b69;box-shadow:0 1px 6px #15394d15}
+#credentials label{display:block;font-size:.94rem;font-weight:560;margin:20px 0}
+#credentials input{display:block;width:100%;margin-top:9px;border:1px solid #dce4e8;padding:14px 16px;font-size:1rem;font-weight:420;border-radius:14px;background:#fbfcfd;min-height:51px;outline-offset:1px}
+#credentials input:focus{border-color:var(--orange);outline:3px solid #80d6cb45!important}
+#enter{margin-top:10px;min-height:51px;font-size:1rem}
+#authNote,#signupHelp,.fine{font-size:.9rem;line-height:1.6;color:#58707e}
+#authNote:not(:empty){margin-top:14px;color:#96434b}
+#signupHelp{padding-bottom:8px}
+.signin .fine{text-align:center;margin-top:23px}
+.identity{display:flex;gap:15px;align-items:center;margin:24px 0;font-size:1.2rem}
+.identity img{width:90px;border-radius:24px;background:#dff5f6}
+#syncLabel{font-size:.9rem;color:var(--deep);margin-top:4px}
+.old{padding:19px;border-radius:18px;background:#f1f7f9;display:grid;gap:12px}
+.old p{font-size:.95rem;line-height:1.65}
+dialog .fine{margin:20px 0}
+.leave{color:#96505b}
+.account .avatar{display:inline-flex}
+@media(max-width:740px){
+ #welcome{padding:16px}
+ .gate{max-width:445px;grid-template-columns:1fr;border-radius:26px}
+ .cover{min-height:216px;padding:24px}
+ .cover .logo{font-size:1.25rem;gap:6px}.cover .logo img{height:29px;width:29px}
+ .hook{margin-top:25px}
+ .hook h1{font-size:clamp(1.37rem,6.15vw,1.76rem)}
+ .hook p{font-size:.85rem;max-width:165px;line-height:1.5;margin-top:9px}
+ .pair{width:52%;left:51%;bottom:8%;height:75%}
+ .signin{padding:26px 25px}
+ .switch{margin-bottom:20px}
+ #credentials label{margin:15px 0}
+ .signin .fine{margin-top:15px;font-size:.84rem}
+ .account .avatar{width:32px;height:32px}
+}
+@media(max-width:480px){.account .flame{display:none}.account{gap:7px}.head .logo{font-size:1.26rem}}
+@media(max-width:350px){.cover{padding:18px}.pair{width:47%;left:55%}.signin{padding:22px 16px}}

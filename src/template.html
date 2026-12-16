@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f8fa">
+<meta name="description" content="Daytalk 每日英语听说。30 天生活英语计划。先听后答，查词跟读，再和语伴练习接话。">
+<title>Daytalk · 每日英语听说</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="lessons.js"></script>
+<script defer src="icons.js"></script>
+<script defer src="app.js"></script>
+<link rel="stylesheet" href="month.css">
+<script defer src="lexicon.js"></script>
+<script defer src="month.js"></script>
+<script defer src="conversation.js"></script>
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<div id="welcome">
+ <div class="gate">
+  <section class="cover">
+   <div class="logo"><img src="mark.svg" width="38" height="38" alt="">Daytalk</div>
+   <div class="hook">
+    <h1>从听懂一句，<br>到自然地接话。</h1>
+    <p>30 个日常场景，每天练习 20 分钟。</p>
+   </div>
+   <img class="pair" src="friends/12.webp" alt="戴着耳机的兔子和企鹅在聊天">
+  </section>
+  <section class="signin">
+    <div class="switch"><button data-mode="login" aria-pressed="true">登录</button><button data-mode="register" aria-pressed="false">注册</button></div>
+    <form id="credentials">
+     <label>用户名<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" placeholder="输入用户名" required></label>
+     <label>密码<input type="password" name="password" autocomplete="current-password" placeholder="输入密码" required></label>
+     <p id="signupHelp" hidden>暂不支持找回密码，请妥善保存。</p>
+     <button class="btn full" type="submit" id="enter">登录并继续学习</button>
+    </form>
+    <p role="status" id="authNote"></p><button class="link" id="retryLogin" hidden>重试连接</button>
+    <p class="fine">用同一个账户登录，换设备也能接着练。</p>
+  </section>
+ </div>
+</div>
+<div id="app" hidden>
+
+<header><div class="frame head">
+<a class="logo" href="#practice" aria-label="Daytalk 练习首页"><img src="mark.svg" width="40" height="40" alt="">Daytalk</a>
+<nav aria-label="主导航" id="nav"></nav>
+<div id="account" class="account"></div>
+</div></header>
+<main class="frame" id="main"></main>
+<dialog id="dialog" aria-labelledby="modalTitle"></dialog>
+<div class="toast" role="status" id="toast"></div>
+<audio id="player" preload="auto" playsinline></audio>
+<audio id="clip" preload="auto" playsinline></audio>
+<audio id="voice" preload="auto" playsinline></audio>
+</div>
+</body>
+</html>
